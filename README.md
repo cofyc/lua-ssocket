@@ -1,6 +1,6 @@
 # Lua simple socket module
 
-A simple socket module for lua. It supports: Lua 5.2+.
+A simple socket module for lua. It supports: Lua 5.1 (including LuaJIT) and Lua 5.2+.
 
 [![Build Status](https://travis-ci.org/cofyc/lua-ssocket.png?branch=master)](https://travis-ci.org/cofyc/lua-ssocket)
 
@@ -81,6 +81,10 @@ it reads exactly the size of data or an error occurs.
 In case of success, it returns the data received; in case of error, it
 returns nil with a string describing the error and the partial data received
 so far.
+
+The `size` argument can also be the string `'*l'`, in which case all the
+data is read at once. This is for compatibility with some ngx.lua modules
+that call `sock:read('*l')`.
 
 #### tcpsock:readuntil
 
